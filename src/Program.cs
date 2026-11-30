@@ -44,9 +44,12 @@ sealed class MainForm : Form
         Text = "Makas";
         BackColor = Color.FromArgb(17, 18, 22);
         StartPosition = FormStartPosition.CenterScreen;
+        // sizes are for 100%; screens are in real pixels, so scale them (on a 200% screen 1400 px is half the window)
         var wa = Screen.PrimaryScreen.WorkingArea;
-        Size = new Size(Math.Min(1400, wa.Width - 80), Math.Min(900, wa.Height - 60));
-        MinimumSize = new Size(760, 480);
+        float k = DeviceDpi / 96f;
+        int W(int px) => (int)(px * k);
+        MinimumSize = new Size(Math.Min(W(760), wa.Width), Math.Min(W(480), wa.Height));
+        Size = new Size(Math.Min(W(1400), wa.Width - W(80)), Math.Min(W(900), wa.Height - W(60)));
         try { Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath); } catch { }
         Controls.Add(web);
         Load += async (_, _) => await InitAsync();

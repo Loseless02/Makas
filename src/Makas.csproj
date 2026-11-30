@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Makas</AssemblyName>
     <RootNamespace>Makas</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationIcon>makas.ico</ApplicationIcon>
     <InvariantGlobalization>true</InvariantGlobalization>
